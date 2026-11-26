@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-13",
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6af681d11525a712ea9c3451",
+  "changes": [
+    "Recoverable deletion with confirmation and undo",
+    "Top-left attribute names",
+    "Classification count dialog",
+    "Group, attribute, genre, newest, oldest sorting",
+    "Solo navigation and synchronization fix"
+  ],
+  "validation": {
+    "engine_checks": 59,
+    "api_and_dom_tests": "passed",
+    "production_cards": 111,
+    "production_sql": "passed, rollback",
+    "live_solo_and_deck_ui": "passed",
+    "admin_deployed_source": "matched"
+  },
+  "limitation": "Production admin deletion not performed using ADMIN_TOKEN; verified using API/DOM tests and transactional production SQL."
+}

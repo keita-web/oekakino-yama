@@ -1,0 +1,12 @@
+﻿.env*
+node_modules
+.vercel
+tests
+supabase
+deployment
+*.bak
+*.bak*
+*.backup*
+*.zip
+*.md
+*.txt

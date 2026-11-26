@@ -1,0 +1,26 @@
+import {stripTypeScriptTypes} from 'node:module';import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';import {webcrypto} from 'node:crypto';
+const source=await fs.readFile(new URL('../supabase/functions/admin-images/index.ts',import.meta.url),'utf8');
+const js=stripTypeScriptTypes(source.replace(/^import .*;\n/,''));
+assert.throws(()=>new vm.Script(js.replace('const cors = {','const cors = {};\nconst cors = {')),/already been declared/,'Regression: duplicate CORS declaration prevents startup');
+let handler,uploads=0,removals=0,inserts=0,changes=[],insertFailure=false;
+function result(data={id:'card-id'},error=null){return {data,error,select(){return {single:async()=>({data,error})}}};}
+const client={storage:{from:()=>({upload:async()=>{uploads++;return {error:null}},remove:async()=>{removals++;return {error:null}}})},from:table=>({insert:values=>{inserts++;changes.push({table,values});return result({id:'new-card'},insertFailure?{message:'DB failure'}:null)},update:values=>{changes.push({table,values});return {eq:()=>({select:()=>({single:async()=>({data:{id:'card-id'},error:null}),maybeSingle:async()=>({data:{id:'card-id'},error:null})})})}},delete:()=>({eq:async()=>({error:null})})})};
+vm.runInNewContext(js,{createClient:()=>client,Deno:{env:{get:n=>({ADMIN_TOKEN:'qa',SUPABASE_URL:'https://example.test',SERVICE_ROLE_KEY:'qa'})[n]},serve:fn=>handler=fn},Request,Response,File,crypto:webcrypto,console});
+const origin='https://game.example';const preflight=await handler(new Request('https://example.test',{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'PATCH','Access-Control-Request-Headers':'apikey, authorization, content-type, x-admin-token'}}));
+assert.equal(preflight.status,200);assert.equal(preflight.headers.get('Access-Control-Allow-Origin'),'*');for(const m of ['POST','PUT','PATCH','DELETE','OPTIONS'])assert.ok(preflight.headers.get('Access-Control-Allow-Methods').includes(m));for(const h of ['apikey','authorization','content-type','x-admin-token'])assert.ok(preflight.headers.get('Access-Control-Allow-Headers').includes(h));
+const form=()=>{const f=new FormData();f.append('file',new File(['qa image bytes'],'qa.png',{type:'image/png'}));return f;};
+const upload=token=>handler(new Request('https://example.test',{method:'POST',headers:{'x-admin-token':token},body:form()}));
+assert.equal((await upload('wrong')).status,403);assert.equal(uploads,0);assert.equal(inserts,0);
+assert.equal((await upload('qa')).status,200);assert.equal(uploads,1);assert.equal(inserts,1);assert.equal(removals,0);assert.equal(changes.at(-1).values.name,'qa.png');assert.ok(changes.at(-1).values.storage_path.endsWith('.png'));
+const patch=body=>handler(new Request('https://example.test',{method:'PATCH',headers:{'x-admin-token':'qa','Content-Type':'application/json'},body:JSON.stringify(body)}));
+assert.equal((await patch({kind:'card',id:'qa',display_name:'  保存した名前  ',group_id:'s',attribute_id:'water',genre_id:'g'})).status,200);assert.equal(changes.at(-1).values.display_name,'保存した名前');assert.equal(changes.at(-1).values.attribute_id,'water');assert.equal(changes.at(-1).values.group_id,'s');
+assert.equal((await patch({kind:'attribute',name:'  新しい属性  ',color:'#123456'})).status,200);assert.equal(changes.at(-1).table,'card_attributes');assert.equal(changes.at(-1).values.name,'新しい属性');
+assert.equal((await patch({kind:'genre',id:'g',name:'新しいジャンル',color:'#123456'})).status,200);assert.equal(changes.at(-1).table,'card_genres');
+assert.equal((await patch({kind:'deck',name:'  炎デッキ  '})).status,200);assert.equal(changes.at(-1).table,'card_decks');assert.equal(changes.at(-1).values.name,'炎デッキ');
+assert.equal((await patch({kind:'deck',name:'   '})).status,400);
+assert.equal((await patch({kind:'card',id:'qa',display_name:'カード',group_id:'s',attribute_id:null,genre_id:null,deck_ids:['deck-1','deck-2']})).status,200);
+assert.equal(JSON.stringify(changes.filter(x=>x.table==='card_deck_assignments').at(-1).values),JSON.stringify([{card_id:'qa',deck_id:'deck-1',quantity:1},{card_id:'qa',deck_id:'deck-2',quantity:1}]));
+const removeDeck=await handler(new Request('https://example.test',{method:'DELETE',headers:{'x-admin-token':'qa','Content-Type':'application/json'},body:JSON.stringify({kind:'deck',id:'deck-1'})}));
+assert.equal(removeDeck.status,200);
+insertFailure=true;assert.equal((await upload('qa')).status,400);assert.equal(removals,1,'Failed card insert cleans up its own upload');
+console.log('Admin startup/CORS/upload/metadata checks passed: duplicate declaration regression, preflight, upload+insert, auth, PATCH names/groups/attributes/genres and failed-upload cleanup');

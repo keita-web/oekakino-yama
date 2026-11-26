@@ -1,0 +1,8 @@
+{
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6afd6a9682033ce98bc907c1",
+  "migration": "202611180002_duel_balance_sort.sql",
+  "function": "duel-api",
+  "automated_tests": "passed",
+  "report": "DUEL_BALANCE_UPDATE_2026-11-18.md"
+}

@@ -1,0 +1,357 @@
+/* Shared visual system for the lobby, games, deck and administration screens. */
+:root {
+  --ink: #1f3b31;
+  --muted: #63796e;
+  --line: #d7e4db;
+  --accent: #168366;
+  --bg: #eff5ef;
+  --surface: #fffefa;
+  --forest: #154d3e;
+  --button-floor: #105a44;
+}
+body {
+  background: radial-gradient(ellipse at 10% 0%, #dfede4 0, transparent 48%), var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+.wrap { width: min(1180px, 100%); padding: 30px 24px 54px; }
+.wrap > header {
+  padding: 30px 34px;
+  min-height: 162px;
+  border: 1px solid #275d4b;
+  border-radius: 24px;
+  background: linear-gradient(130deg, #164b3d, #246c52);
+  color: #fffdf2;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 5px 0 #0d392d, 0 14px 30px #183e3020;
+  margin-bottom: 28px;
+}
+header .eyebrow { color: #b3ddbe; letter-spacing: .17em; }
+header h1 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); letter-spacing: .025em; }
+header .sub { color: #d1e6d6; max-width: 640px; font-size: .92rem; }
+header .pill { background: #ffffff15; border: 1px solid #a9d3b85c; color: #e9ffe9; }
+.panel {
+  border: 1px solid var(--line);
+  border-bottom: 4px solid #ccdcd1;
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 24px;
+  margin: 22px 0;
+  box-shadow: 0 7px 22px #1e47340a;
+}
+.panel > h2, .section-head h2 { font-size: 1.24rem; font-weight: 800; }
+.section-head { padding-bottom: 8px; }
+.pill { background: #e4f2e7; color: #2c6e51; border: 1px solid #c9dfcd; }
+.room-code { color: var(--forest); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .045em; }
+a { color: #197b5b; text-underline-offset: 4px; }
+label { color: #3b5b4d; font-size: .9rem; }
+input:not([type=file]):not([type=color]), select, textarea {
+  border: 1px solid #c8d9ce;
+  border-bottom-width: 2px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  padding: 12px 13px;
+  box-shadow: inset 0 2px 4px #1c4b2f05;
+}
+input:not([type=file]):not([type=color]):focus, select:focus, textarea:focus {
+  outline: 3px solid #3686d333;
+  border-color: #4281ba;
+}
+input:disabled, select:disabled, textarea:disabled { background: #eaf0eb; }
+button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card), .upload {
+  min-height: 45px;
+  padding: 11px 18px;
+  border: 1px solid #147354;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #36b591, #198465);
+  color: #fff;
+  box-shadow: inset 0 1px 0 #ffffff45, 0 4px 0 var(--button-floor), 0 6px 12px #1a513e15;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+button.secondary:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card),
+.game-command.command-lobby {
+  border-color: #c8d7cd;
+  background: linear-gradient(180deg, #fffef9, #ecf2e9);
+  color: #355d4b;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #b9cbbf, 0 6px 12px #1a513e0a;
+}
+button.danger:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card),
+button.delete {
+  border-color: #e0bfba;
+  background: linear-gradient(180deg, #fff7f4, #f4e1dc);
+  color: #963d39;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #cfaaa3, 0 6px 12px #703e3110;
+}
+button.game-command.command-end {
+  border-color: #cf9d42;
+  background: linear-gradient(180deg, #ffde8d, #ecc061);
+  color: #533b13;
+  box-shadow: inset 0 1px 0 #ffffff80, 0 4px 0 #b98831, 0 6px 14px #79582018;
+}
+button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card):not(:disabled):hover,
+.upload:hover { filter: brightness(1.035); transform: translateY(-1px); }
+button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card):not(:disabled):active,
+.upload:active { transform: translateY(3px); box-shadow: inset 0 1px 0 #ffffff40, 0 1px 0 #52725b50; }
+button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card):disabled {
+  opacity: .45;
+  filter: saturate(.35);
+  box-shadow: none;
+  transform: none;
+}
+button:focus-visible, .upload:focus-visible, .upload:has(+ input:focus-visible) {
+  outline: 3px solid #387cd5;
+  outline-offset: 4px;
+}
+#entry { display: grid; grid-template-columns: 1fr 1.1fr; gap: 12px 26px; }
+#entry > h2, #entry > label { grid-column: 1 / -1; }
+#entry > label { max-width: 530px; margin: 6px 0 0; }
+#entry > .actions { align-self: end; margin: 0 0 5px; }
+#entry > .actions > button { width: 100%; min-height: 52px; }
+#entry .join-row { display: flex; align-items: end; gap: 10px; padding: 0; margin: 0; }
+#entry .join-row label { flex: 1; min-width: 0; margin: 0; }
+#entry .join-row button { min-height: 50px; flex-shrink: 0; margin-bottom: 4px; }
+#entry input { min-height: 49px; }
+#host-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; padding: 20px; background: #edf5ec; border: 1px solid #d4e3d3; border-radius: 14px; }
+#host-controls label { margin: 0; }
+#start-game { min-height: 50px; margin-bottom: 4px; }
+#minimum-note { grid-column: 1 / -1; margin: 4px 0 0; }
+.rename-row { gap: 12px; }
+.player-list { gap: 8px; padding: 0; }
+.player-list li { background: #f0f6ef; border-color: #d9e5d6; border-radius: 10px; }
+.help-actions { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid #dce7dc; }
+.help-actions button { font-size: .83rem; }
+.deck-toolbar { gap: 10px; padding: 12px 0 8px; margin: 6px 0 12px; }
+.deck-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 16px; }
+.tile { border-radius: 13px; box-shadow: 0 4px 10px #1e47340e; }
+.tile-foot { padding: 12px; }
+.tile-name { color: #3b594b; font-weight: 700; }
+.game-controls, #round-end-panel { background: #f0f6ed; border-color: #d2e2cf; border-radius: 16px; padding: 20px; }
+#round-end-panel h3 { font-size: 1.3rem; color: #1e6548; }
+.game-controls button, #round-end-panel button { margin: 4px 0 6px; }
+#poker-controls .actions { gap: 12px; }
+#role-actions > button, #clue-controls > button { margin-top: 12px; }
+#board-section h3 { margin-bottom: 12px; }
+.team-roster-group { background: #fff; }
+.hint-banner { border-radius: 12px; }
+dialog {
+  background: #fffefa;
+  border: 1px solid #c5d8c9;
+  border-radius: 20px;
+  box-shadow: 0 22px 90px #163b3345;
+  padding: 24px;
+}
+dialog::backdrop { background: #102c247d; backdrop-filter: blur(3px); }
+dialog > .section-head { border-bottom: 1px solid #dbe5d8; padding-bottom: 14px; }
+.help-body .rule-section { border-color: #d2e1d0; }
+.rule-section > summary { color: #2d5741; background: #edf5e9; padding: 18px; }
+.rule-section[open] > summary { background: #e0efdc; }
+.rule-section > summary::after { background: #fffefa; color: #247550; }
+.duel-rule-reference { background: #f0f5e9; border-color: #d1dfc4; }
+.duel-rule-nav a { background: #fffefa; color: #356b4c; border-color: #d0dfc5; }
+.duel-rule-ability { background: #fffefa; border-color: #d5e3cc; }
+.duel-rule-ability h4 { color: #347148; }
+.duel-rule-note { border-left-color: #73a383; }
+.duel-rule-reference table th, th { background: #e6efdf; color: #345b3b; }
+td, th { border-color: #d5e1cd; }
+.duel-game { background: linear-gradient(155deg, #f7faf1, #fffefa 65%); }
+.duel-turn-ribbon { background: #234c3f; border-color: #406a52; box-shadow: 0 5px 0 #173a2b, 0 9px 20px #1b482325; }
+.duel-turn-ribbon.is-my-turn { background: #246c51; border-color: #83b497; box-shadow: inset 3px 0 0 #b9e2ae, 0 5px 0 #174c36, 0 9px 20px #1b482325; }
+.duel-turn-count { border-right-color: #d0efd637; }
+.duel-turn-count span, .duel-turn-info span { color: #d1e8cf; }
+.duel-zone { background: #ffffffc9; border-color: #d4e2d1; }
+.duel-card { color: #294035; border-color: #c4d6c5; box-shadow: 0 3px 0 #c3d2c2, 0 6px 12px #153a2410; }
+.duel-card-ability { background: #eaf1e5; color: #3a6040; }
+.duel-controls { background: linear-gradient(150deg, #e9f2e2, #f3f7ee); border-color: #cfdfc7; }
+.duel-command-bar { border-top-color: #cdddc5; }
+.duel-usage span { color: #386442; border-color: #cadabe; background: #fffef9; }
+.duel-usage .is-used { color: #70816b; background: #e1e9da; border-color: #d4dfcc; }
+.duel-ability-info { background: #edf5e8; border-color: #d0e1c8; }
+.duel-ability-info h4, .duel-controls .duel-victory { color: #276c48; }
+.duel-copied-description { border-color: #d1dfc8; }
+.duel-draw-counter { background: #e2edda; color: #486440; }
+.duel-backs .duel-back { background: repeating-linear-gradient(45deg, #214e3d, #214e3d 5px, #3b6b4e 5px, #3b6b4e 10px); border-color: #b9d5b6; }
+.tier-dialog { background: #fffefa; border-color: #c5d8c9; }
+.tier-heading { background: #fffefa; border-bottom: 1px solid #d7e4d0; }
+.taxonomy-section { border-color: #d4e2d2; }
+.taxonomy-row { padding: 8px; margin: 10px 0; border-radius: 10px; background: #f0f6ed; }
+.admin-card .tile-foot { gap: 8px; }
+.admin-card .tile-name { color: #345c42; font-size: .95rem; }
+.admin-card label { color: #557047; }
+.admin-card .duel-editor { border-color: #d3e0cb; background: #f2f7ed; padding: 12px; }
+.admin-card .duel-editor input { min-height: 44px; }
+.empty { background: #f4f8ef; border-color: #b9cfad; }
+footer { display: flex; justify-content: center; padding: 16px 4px; color: #72816a; }
+@media (min-width: 800px) {
+  body:has(.admin-pill) .deck-grid { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+}
+@media (max-width: 650px) {
+  .wrap { padding: 16px 10px 36px; }
+  .wrap > header { min-height: 134px; padding: 24px 20px; border-radius: 18px; margin-bottom: 22px; gap: 14px; }
+  .panel { padding: 15px; margin: 18px 0; border-radius: 16px; }
+  #entry { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  #entry > label { max-width: none; }
+  #entry > .actions { margin: 0 0 6px; }
+  #entry .join-row { padding-top: 14px; border-top: 1px solid #dce7d4; }
+  #host-controls { grid-template-columns: minmax(0, 1fr); padding: 15px; gap: 14px; }
+  #start-game { width: 100%; }
+  .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  body:has(.admin-pill) .deck-grid { grid-template-columns: minmax(0, 1fr); }
+  .help-actions { gap: 9px; }
+  .help-actions button { min-height: 44px; font-size: .8rem; }
+  .deck-toolbar { gap: 9px; }
+  .deck-toolbar button { font-size: .77rem; padding: 9px 11px; }
+  #board-section { margin-left: -11px; margin-right: -11px; }
+  .game-controls, #round-end-panel { padding: 14px; }
+  .game-controls .actions button { flex: 1; }
+  dialog { padding: 16px; }
+  .taxonomy-row { gap: 6px; padding: 7px; flex-wrap: wrap; }
+  .taxonomy-row input:not([type=color]) { flex: 1 1 130px; width: auto; }
+  .rule-section > summary { padding: 14px; }
+  .duel-controls { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .upload { transition: none !important; }
+  dialog::backdrop { backdrop-filter: none; }
+}
+/* Apply the shared palette to commands that have mode-specific ID selectors. */
+#start-game,
+#game .game-controls button:not(.secondary),
+#game .round-end-panel button:not(.secondary),
+.duel-dialog > .primary {
+  border-color: #147354;
+  background: linear-gradient(180deg, #36b591, #198465);
+  color: #fff;
+  box-shadow: inset 0 1px 0 #ffffff45, 0 4px 0 #105a44, 0 6px 12px #1a513e15;
+}
+#game .game-controls button.secondary,
+#game .round-end-panel button.secondary {
+  border-color: #c8d7cd;
+  background: linear-gradient(180deg, #fffef9, #ecf2e9);
+  color: #355d4b;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #b9cbbf, 0 6px 12px #1a513e0a;
+}
+#host-controls select { max-width: none; }
+.rename-row label { flex: 0 1 450px; }
+.rename-row input { max-width: none; }
+#entry input { max-width: none; }
+#start-game:not(:disabled):active,
+#game .game-controls button:not(:disabled):active,
+#game .round-end-panel button:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 1px 0 #52725b50;
+}
+/* Touch targets and mobile battle commands. */
+button, a, summary, [role=button], .upload { touch-action: manipulation; }
+button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card),
+summary, .upload { min-height: 46px; }
+button img { pointer-events: none; }
+html { scroll-padding-top: 110px; scroll-padding-bottom: 150px; }
+input:not([type=color]):not([type=file]), select, textarea { font-size: 16px; }
+.duel-card-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.duel-card-wrap .duel-card { width: 100%; flex: 1; }
+.duel-card-wrap .card-detail-open { width: 100%; padding: 7px 10px; font-size: 12px; min-height: 40px; }
+.duel-card.is-attack-option { border-color: #67a884; box-shadow: 0 0 0 1px #67a88455; }
+.duel-card.is-target-option { border-color: #cba658; }
+.duel-card.is-block-option { outline: 3px solid #e5b95d; outline-offset: 2px; }
+.duel-card.is-selected { outline: 3px solid #3976dc; outline-offset: 2px; }
+.duel-game button { scroll-margin-top: 110px; scroll-margin-bottom: 170px; }
+.duel-dialog button { scroll-margin-top: 80px; scroll-margin-bottom: 12px; }
+.duel-dialog { max-height: calc(100dvh - 30px); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.duel-dialog > .section-head { position: sticky; top: -1px; z-index: 3; background: #fffefa; padding-top: 7px; }
+.duel-dialog > .section-head h2 { font-size: 19px; }
+.duel-detail-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.duel-detail-stats span { background: #e8f0e2; color: #2d543a; border: 1px solid #ccdabe; padding: 9px 12px; font-size: 16px; font-weight: 800; border-radius: 8px; }
+.duel-attack-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(650px, calc(100vw - 24px));
+  background: #fffefa;
+  border: 2px solid #78a08c;
+  border-bottom: 5px solid #476e59;
+  border-radius: 16px;
+  box-shadow: 0 0 0 4px #ffffffaa, 0 8px 32px #14312440;
+  padding: 14px 18px;
+}
+.duel-attack-dock p { margin: 4px 0; font-size: 13px; overflow-wrap: anywhere; }
+.duel-attack-dock .actions { margin-top: 10px; gap: 10px; }
+.duel-attack-dock .actions button { flex: 1; min-height: 48px; }
+.duel-game.has-attack-dock { padding-bottom: 190px; }
+.duel-block-heading { font-weight: 800; font-size: 17px; }
+.duel-discard-note { border-left: 3px solid #a9ba83; padding: 8px 12px; background: #f8faef; }
+.duel-ultimate-count { background: #fff0c6; color: #76581e; padding: 4px 6px; border-radius: 5px; }
+@media (max-width: 650px) {
+  .rename-row label { flex: 1 1 160px; }
+  .duel-dialog { width: calc(100vw - 16px); padding: 12px; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .duel-dialog > img { max-height: 160px; }
+  .duel-dialog > .section-head { top: -1px; }
+  .duel-dialog > button { width: 100%; margin: 7px 0; }
+  .duel-attack-dock { padding: 11px 13px; }
+  .duel-attack-dock .actions button { font-size: 14px; padding: 11px; }
+}
+@media (hover: none), (pointer: coarse) {
+  button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card):not(:disabled):hover,
+  button:not(.duel-card):not(.board-card):not(.tier-card):not(.draw-card):not(:disabled):active,
+  #start-game:not(:disabled):active,
+  #game .game-controls button:not(:disabled):active,
+  #game .round-end-panel button:not(:disabled):active,
+  .duel-dialog > .primary:not(:disabled):active { transform: none; filter: none; }
+}
+
+/* Compact administration sizes, matching the pre-redesign screen. */
+body.admin-layout .wrap{width:min(1050px,100%);padding:28px 16px 50px}
+body.admin-layout .wrap>header{min-height:0;padding:18px 20px;margin-bottom:20px;border-radius:14px}
+body.admin-layout header h1{font-size:1.7rem}
+body.admin-layout .panel{padding:18px;margin:18px 0;border-radius:12px}
+body.admin-layout .deck-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+body.admin-layout .admin-card .tile-foot{gap:5px;padding:8px}
+body.admin-layout .admin-card .duel-editor{padding:7px}
+body.admin-layout .admin-card button{padding:8px;font-size:.8rem}
+body.admin-layout .admin-card select{padding:6px;font-size:.85rem}
+body.admin-layout .admin-card input:not([type=file]):not([type=color]){padding:7px;min-width:0}
+@media(max-width:650px){body.admin-layout .wrap{padding:14px 4px 32px}body.admin-layout .deck-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+/* Card inspection: separate readable sections and three consistent stat colors. */
+.stat-chip{display:inline-flex;align-items:center;gap:5px;font-weight:800;border:1px solid;border-radius:8px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.stat-at{color:#a33b23;background:#fff0e9;border-color:#eebba5}
+.stat-df{color:#1e5da0;background:#eaf4ff;border-color:#abc8ea}
+.stat-hp{color:#23733d;background:#eaf8ed;border-color:#a8d7b2}
+.duel-card .stat-chip{font-size:11px;padding:3px 6px;line-height:1.3}
+.duel-detail-dialog{width:min(820px,calc(100vw - 24px))}
+.duel-detail-layout{display:grid;grid-template-columns:minmax(160px, .8fr) minmax(0,1.4fr);gap:24px;padding-top:16px}
+.duel-detail-hero img{width:100%;max-height:320px;object-fit:contain;border-radius:12px}
+.duel-detail-info h3{font-size:23px;margin:0 0 8px}
+.duel-detail-info h4{font-size:15px;margin:18px 0 8px}
+.duel-classifications{color:#607365;font-size:13px;line-height:1.8}
+.duel-detail-stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.duel-detail-stats .stat-chip{font-size:17px;padding:9px 12px}
+.duel-attribute-info,.duel-detail-effects{padding:13px 15px;background:#f1f5f7;border:1px solid #d8e0e4;border-radius:12px;line-height:1.8;margin:12px 0}
+.duel-detail-effects h4{margin:8px 0}.duel-detail-effects p{margin:5px 0}
+.duel-modifier{font-size:12px;color:#805400;background:#fff5d7;border-radius:6px;padding:4px 7px;margin:3px 0;line-height:1.5}
+.battle-log-dialog{width:min(760px,calc(100vw - 24px))}
+.battle-log-turn{margin:12px 0;border:1px solid #cfdcd2;border-radius:12px;background:#fafcf8;overflow:hidden}
+.battle-log-turn summary{padding:13px 16px;cursor:pointer;font-weight:800;background:#e9f1e5}
+.battle-log-turn ol{margin:0;padding:10px 20px 10px 38px}
+.battle-log-turn li{padding:8px 4px;border-bottom:1px solid #e0e8df;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+.battle-log-turn li:last-child{border:0}
+.battle-log-turn .log-damage,.battle-log-turn .log-field_damage,.battle-log-turn .log-destroy{color:#a33b23;font-weight:700}
+.battle-log-turn .log-heal{color:#23733d}.battle-log-turn .log-victory,.battle-log-turn .log-field_start{font-weight:800;color:#285b94}
+.duel-field-banner{padding:13px 16px;margin:16px 0;border:1px solid #b7c8b4;border-radius:12px;background:#ffffffdb;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.duel-field-banner span{font-size:12px;color:#536451}
+body[data-duel-field=sunny]{background:radial-gradient(ellipse at top,#fff1b6,transparent 70%),#fff7dc}
+body[data-duel-field=storm]{background:radial-gradient(ellipse at top,#b0bbda,transparent 70%),#dce3ef}
+body[data-duel-field=reverse]{background:linear-gradient(135deg,#e4d2f3,#d7e9f1)}
+body[data-duel-field=fog]{background:linear-gradient(150deg,#e7e9e8,#cdd6d4)}
+body[data-duel-field=poison]{background:radial-gradient(ellipse at top,#d7c6ef,transparent 70%),#dce9d4}
+body[data-duel-field=past]{background:linear-gradient(125deg,#f6dece,#dfdaf5)}
+body[data-duel-field]:not([data-duel-field=""]) .duel-game{background:#fffefaad}
+@media(max-width:580px){.duel-detail-layout{grid-template-columns:minmax(0,1fr);gap:12px}.duel-detail-hero img{max-height:190px}.duel-detail-info h3{font-size:21px}.duel-detail-stats .stat-chip{font-size:15px;padding:8px 10px}.duel-detail-dialog .primary{width:100%;margin:8px 0}}
+.duel-detail-stats .stat-chip.stat-at{color:#a33b23;background:#fff0e9;border-color:#eebba5}
+.duel-detail-stats .stat-chip.stat-df{color:#1e5da0;background:#eaf4ff;border-color:#abc8ea}
+.duel-detail-stats .stat-chip.stat-hp{color:#23733d;background:#eaf8ed;border-color:#a8d7b2}

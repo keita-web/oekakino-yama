@@ -1,0 +1,22 @@
+2026-11-12 更新の適用手順（既存環境向け）
+
+1. ゲームを終了し、ZIPの中身を既存プロジェクトへ上書き。
+   独自に変更した config.js の設定は保持。
+2. Supabase SQL Editorで次を実行：
+   supabase/migrations/202611120001_solo_scoring_catalog.sql
+   ※ 202611110001 まで適用済みの場合は今回のSQLだけ。
+3. プロジェクトのルートでPowerShellを開き、両方実行：
+   npx.cmd supabase functions deploy game-api --no-verify-jwt
+   npx.cmd supabase functions deploy admin-images --no-verify-jwt
+4. index.html があるフォルダをNetlifyへ再アップロード。
+5. Ctrl + F5 で再読み込み。
+6. 管理画面で属性・ジャンルを追加し、カードへ分類を保存。
+7. 1人の部屋でソロを開始し、役公開・得点・続行を確認。
+
+初期状態：既存カードはグループ未分類（1点）、属性なし、ジャンル未分類。
+以前の画像・カードIDは保持されます。
+分類は新しいゲーム開始時に反映します。
+
+本ZIPは更新用です。以前から使用している部屋作成・入室・在席管理・退出・
+ホスト引き継ぎのSQL/RPCが設定済みの環境を前提とします。
+詳細と過去のSQLの適用順はREADME.mdをご覧ください。

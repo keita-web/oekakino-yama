@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-12",
+  "live_url": "https://leafy-sprite-969450.netlify.app/",
+  "dashboard_url": "https://app.netlify.com/projects/leafy-sprite-969450/overview",
+  "netlify_deploy_id": "6af5cd30a00da911c3883a38",
+  "public": true,
+  "cards_preserved": 88,
+  "groups": 10,
+  "issue_fixed": "Frontend solo_poker and reverted backend solo_hand_poker identifiers differed; restored matching tested SQL and APIs. Admin PATCH and group_id interface restored. View now explicitly lists known cards columns to tolerate extra legacy group_code column.",
+  "verification": [
+    "Live room create",
+    "solo 5-card deal",
+    "no exchange",
+    "2-card role submit",
+    "reveal = 3 points (2 x 1.5 x 1 x 1)",
+    "continue preserves three unused cards and refills two",
+    "mid-round reset confirmed",
+    "rules all four modes",
+    "multiplier table",
+    "live SQL assertions with rollback: solo flow, two-player solo rejection, multiplayer privacy, host-only reveal, winner selection",
+    "Both deployed Edge Function ZIP sources byte-for-byte match"
+  ],
+  "limitations": "Simultaneous multi-device multiplayer/codenames UI not repeated in this deployment; engine validation recorded in tests/ and previous validation."
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-13",
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6af5f209583658f3e38bd622",
+  "changes": [
+    "Red first on initial and subsequent codenames rounds",
+    "Public submitted clue and number without exposing secret map to operatives",
+    "Acquired badge/list/map marks",
+    "Top-of-board public clue banner",
+    "Admin-assigned display_name; original upload filenames hidden"
+  ],
+  "validation": {
+    "engine_checks": 56,
+    "admin_names": "passed with unauthorized, invalid type, max length, trim, clear cases",
+    "live_sql_codenames": "passed with rollback",
+    "live_sql_display_names": "passed with rollback",
+    "live_cards": 88,
+    "live_visual": "Blue spymaster saw red clue, number and acquired card list and mark; updated rules verified",
+    "deployed_admin_source": "downloaded ZIP matches local source ignoring trailing newline"
+  },
+  "cleanup": "Test-room participants left through normal room RPC; failed earlier Netlify upload canceled.",
+  "notes": "Admin key retained; original image names remain private metadata in cards.name; shared catalog returns display names."
+}

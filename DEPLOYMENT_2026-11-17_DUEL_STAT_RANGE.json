@@ -1,0 +1,10 @@
+{
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6afc4dbabb76e79182a1bed6",
+  "change": "AT・DF・HPの基本設定範囲を整数1〜20へ変更。未設定5を維持。",
+  "migration": "202611170002_duel_stat_range.sql",
+  "production": "SQL・duel-api・管理画面を反映済み",
+  "live_validation": "3項目のmin=1/max=20を表示側で確認。DBで1・20を保存でき、0・21が拒否されることをトランザクション内で確認してROLLBACK。初期値5を確認。",
+  "test_validation": "実PostgreSQL互換のAPI/DBテストで1・4・20の保存と0・21・小数の拒否、管理UIの回帰テストを確認。",
+  "preservation": "既存カード設定値を変更しない。戦闘計算は変更なし。"
+}

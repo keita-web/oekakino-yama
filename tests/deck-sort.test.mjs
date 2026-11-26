@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+const window={};
+vm.runInNewContext(await readFile(new URL('../deck-tools.js',import.meta.url),'utf8'),{window,Map,Date,String,Number,Math});
+const items=[{id:'a',duel_at:5,duel_df:8,duel_hp:10},{id:'b',duel_at:9,duel_df:4,duel_hp:20},{id:'c',duel_at:9,duel_df:9,duel_hp:20},{id:'d',duel_at:5,duel_df:4,duel_hp:5}];
+assert.deepEqual(Array.from(window.DeckTools.order(items,'attack:asc'),x=>x.id),['b','c','a','d']);
+assert.deepEqual(Array.from(window.DeckTools.order(items,'defense:desc'),x=>x.id),['c','a','b','d']);
+assert.deepEqual(Array.from(window.DeckTools.order(items,'hp:desc'),x=>x.id),['b','c','a','d']);
+console.log('DECK SORT: ATK/DEF/HP descending and stable ties passed');

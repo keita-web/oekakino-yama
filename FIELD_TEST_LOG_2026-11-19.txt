@@ -1,0 +1,183 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> oekakino-yama@2026.11.13 test
+> node tests/engine.test.mjs && node tests/admin-names.test.mjs && node tests/admin-delete.test.mjs && node tests/deck-ui.test.mjs && node tests/tier.test.mjs && node tests/admin-upload-cors.test.mjs && node tests/duel.test.mjs && node tests/duel-api.test.mjs && node tests/duel-ui.test.mjs && node tests/duel-flow.test.mjs && node tests/duel-new-abilities.test.mjs && node tests/duel-draw.test.mjs && node tests/duel-balance.test.mjs && node tests/duel-cpu.test.mjs && node tests/duel-ultimate-discard.test.mjs && node tests/duel-fields.test.mjs
+
+Migration OK: 202611100001_game_engine_foundation.sql
+Migration OK: 202611100002_round_lifecycle.sql
+Migration OK: 202611100003_gameplay_actions.sql
+Migration OK: 202611100004_deal_to_absent_poker_players.sql
+Migration OK: 202611110001_codenames_roster_roles.sql
+Migration OK: 202611120001_solo_scoring_catalog.sql
+Migration OK: 202611130001_codenames_visibility.sql
+Migration OK: 202611130002_card_display_names.sql
+Migration OK: 202611130003_recoverable_card_deletion.sql
+Migration OK: 202611160001_restore_game_contract.sql
+Migration OK: 202611160002_shared_tier_order.sql
+Migration OK: 202611170001_drawing_duel.sql
+Migration OK: 202611170002_duel_stat_range.sql
+Migration OK: 202611170003_duel_flow_and_surrender.sql
+Migration OK: 202611170004_duel_five_abilities.sql
+Migration OK: 202611180001_duel_no_hp_draw.sql
+Migration OK: 202611180002_duel_balance_sort.sql
+Migration OK: 202611180003_duel_revenge.sql
+Migration OK: 202611190001_duel_mimic.sql
+Migration OK: 202611190002_duel_cpu.sql
+Migration OK: 202611190003_duel_ultimate.sql
+Migration OK: 202611190004_duel_fields.sql
+PASS 1 INVALID_GAME_MODE
+PASS 2 Repair restores canonical solo startup from production legacy contract
+PASS scoring cases 8
+PASS 9 SOLO_REQUIRES_ONE_PLAYER
+PASS 10 SOLO_REQUIRES_ONE_PLAYER
+PASS 11 Solo deals five
+PASS 12 Roles hidden until explicit reveal
+PASS 13 Solo reveal computes score and ends
+PASS 14 Solo does not fabricate wins
+PASS 15 Solo retains unused and excludes used cards
+PASS 16 INVALID_GAME_PHASE
+PASS 17 Mid-game reset clears session
+PASS 18 Reset restores full deck
+PASS 19 Continue disabled when deck insufficient
+PASS 20 NOT_ENOUGH_CARDS
+PASS 21 Opponent submission privacy during creation
+PASS 22 HOST_ONLY
+PASS 23 Multiplayer reveal scores all
+PASS 24 Host may choose lower score
+PASS 25 ROUND_ALREADY_ENDED
+PASS 26 Wins persist between rounds
+PASS 27 Reset clears wins
+PASS 28 Table deals two plus five
+PASS 29 Shared table card discarded once
+PASS 30 Table unused pool recycled without duplicates
+PASS 31 Poker departure preserves exchange progress
+PASS 32 Poker departure advances remaining submissions
+PASS 33 Codenames fixed red 9 / blue 8
+PASS 34 Operative receives no hidden map
+PASS 35 Spy receives map
+PASS 36 Codenames always starts red
+PASS 37 Opposing spy receives clue and zero
+PASS 38 Opposing operative receives public hint without hidden map
+PASS 39 Zero gives exactly one bonus guess
+PASS 40 Spy sees chosen card revealed while keeping secret map
+PASS 41 INVALID_CLUE_NUMBER
+PASS 42 Normal count grants bonus
+PASS 43 Bonus consumed once
+PASS 44 Infinity continues on own team
+PASS 45 Black immediately loses
+PASS 46 Next codenames round starts red
+PASS 47 Codenames next round uses remaining cards and fixed map
+PASS 48 Opponent final card gives that team victory
+PASS 49 Codenames needs 25 remaining cards
+PASS 50 INVALID_CLUE_NUMBER
+PASS 51 Blue may submit eight regardless of first team
+PASS 52 Departing spy promotes operative
+PASS 53 Team below two ends game
+PASS 54 Public taxonomy read and write/RPC denial
+PASS 55 Unassigned display names hide filenames
+PASS 56 Custom display name is returned by catalog
+PASS 57 New game snapshots contain display names only
+PASS 58 Database rejects overlong display names
+PASS 59 Removed card leaves shared catalog while preserving backing image metadata
+PASS 60 New games never deal removed cards
+PASS 61 Undo restores card to shared catalog
+ENGINE TESTS PASSED: 61
+(node:43) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Admin naming and filename-hiding checks passed
+Admin deletion checks passed: auth, atomic archive, undo, missing card and DB failure; no Storage operation
+(node:55) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+UI checks passed: sort drafts, complete counts, delete cancel/confirm/undo, attributes, stale-poll solo startup, heartbeat failure and scroll
+Tier checks passed: atomic group ordering, membership, duplicates, stale edits, deleted cards, public read-only, admin auth, 13 cards, selection/save/failure/undo, new cards and hidden unclassified
+(node:79) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:91) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Admin startup/CORS/upload/metadata checks passed: duplicate declaration regression, preflight, upload+insert, auth, PATCH names/groups/attributes/genres and failed-upload cleanup
+PASS 1 Exactly two players; replacement draws and independent instances
+PASS 2 Initial secret placement, reveal and first-turn draw
+PASS 3 One summon, one attack, owner/target/turn validation and input immutability
+PASS 4 Sickness, speed and status restrictions
+PASS 5 Draw cap at 7 and above, including summer and hand trick
+PASS 6 Backflow optional, overflow and clean reset; defender redirected by blocker
+PASS 7 Returning home over cap resets and still credits kill
+PASS 8 Bonus table including 4 and >=5, exclude unset and self, sequential flooring
+PASS 9 Passives stack, additive before multipliers, clamp AT and DF
+PASS 10 Protection successes/failures, endurance success/failure and piercing
+PASS 11 Counter and charm only on positive damage and surviving defense
+PASS 12 Vampire and attribute healing precede counter and clamp to maximum
+PASS 13 Followup +2 only on injured target; mighty blow last and floor
+PASS 14 Successful attack effects do not fire on 0 damage
+PASS 15 Hand trick, random hand discard and no kill points
+PASS 16 Poison attribution survives source leaving; root considered and early victory stops draw
+PASS 17 Electric stun blocks next own turn only, no stacking and no antidote removal
+PASS 18 Charm attack restriction survives recovery and does not consume attack; independent statuses
+PASS 19 Antidote -> blessings -> idol/flower heal -> summer -> poison, duplicates and cleanup
+PASS 20 Blessing capacity stacking, cascade removes newest without destruction/return or kill
+PASS 21 Dark and guard allow blocking while stunned/charmed/sick; choose redirect or decline
+PASS 22 3 kills, empty field, simultaneous attack counter win, no post-win actions
+PASS 23 Counter plus optional backflow resolves as one event; simultaneous empty fields favor last attacker
+PASS 24 Private response has no opponent hand instances or pool and complete public logs
+PASS 25 Backflow carries HP through hand and resummon, locks until next owner turn, and resets other effects
+DUEL ENGINE: 25 scenario groups passed (35 abilities / 11 attributes)
+(node:111) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+CPU API: solo guard, private setup, automatic turns and attacks, recovery, surrender, rematch, independent scores and lobby passed
+DUEL API / SQL: real PostgreSQL migration, admin validation, service-only auth/RLS, initial privacy, server damage, CAS/replay, win-once/rematch, disconnect retention, forfeit/host transfer/lobby passed
+DUEL UI: stable polling buttons, direct single/wide attacks, compact stats, copied effects, returned-card lock, discard cap, rules and surrender passed
+DUEL FLOW: initial sickness for both sides and speed exceptions; summon/attack in either order, pending choices, 0-damage auto-turn, victory stop, surrender in every phase and retained losses passed
+DUEL FLOW: all-sick attack skipped, summon auto-end, speed/wind exceptions, stun and empty-field boundaries passed
+PASS 1 Full field auto-turn only after attack event, supports expanded prayer limits
+PASS 2 Full field waits for blocker or backflow answers
+PASS 3 Removed taunt has no effect
+PASS 4 Slayer success/failure, points, and root/home on causal card
+PASS 5 Slayer from counter and poison; missing cause skips and poison victory stops later effects
+PASS 6 Collapse requires successful damage, only destroys opponent
+PASS 7 Clutch uses inclusive 25% and multiplies after additive/match flooring
+PASS 8 Wide hits both before counter kills attacker, consumes a single attack
+PASS 9 Wide blockers can redirect both hits to one card and delay all damage until both answers
+PASS 10 Wide validates distinct targets; snapshots light defense; heals before counter; simultaneous victory
+NEW DUEL ABILITIES: 10 scenario groups passed
+DRAW: tenth completed turn, damage/heal reset, ineffective healing, stop before next turn, legacy state, winner priority passed
+BALANCE PASS 1 35 abilities, no taunt; new passives and modifiers
+BALANCE PASS 2 Slayer 40% boundary and no points for causal destruction
+BALANCE PASS 3 Collapse only success, only opponent; zero damage has no roll
+BALANCE PASS 4 Bomb hits whole enemy field, chains, and awards ordinary points
+BALANCE PASS 5 Rush skips blocker and barrier reduces each eligible damage including poison
+BALANCE PASS 6 Mischief80%, blessing80%, idol70% and failure cases logged
+BALANCE PASS 7 Revival every second own turn, random grave return allows overflow
+BALANCE PASS 8 Erase fires both turns, before skills, suppresses aura/buffs but not match counts
+BALANCE PASS 9 Drowsiness only active side; 5% natural cure; damage cure; next-turn sleep
+BALANCE PASS 10 Sleep suppresses abilities and auras; natural cure and antidote cure; drowsy unaffected
+BALANCE PASS 11 Full field is already summoned and autoends after attack
+BALANCE PASS 12 Sleep clears on positive damage only and a surviving defender can counter
+BALANCE PASS 13 Water subtracts after all multipliers and clamps to zero
+BALANCE PASS 14 Underdog checks rank and revenge checks only the immediately preceding turn
+BALANCE PASS 15 Mimic gains the latest grave ability after destruction
+BALANCE PASS 16 Drowsiness 5% recovery boundary and revival on eighth turn
+BALANCE: 16 groups passed
+CPU DUEL: defensive redirection, backflow win and human response preserved
+CPU DUEL: returned cards obey summon lock and retain injured-card valuation
+ULTIMATE/DISCARD: ten global turns, damage/zero boundaries, repeat activation, immunity, root, draw priority, hand cap and privacy passed
+FIELD PASS 1 Six states; 3% activation boundary, no replacement while active, 15% end boundary
+FIELD PASS 2 Sun +1 before matching multipliers; reverse swaps final values after water, drowsiness and modifiers
+FIELD PASS 3 Fog suppresses all attribute skills and auras, leaves matching counts and unique skills intact
+FIELD PASS 4 Thunder picks among both fields before other skills, awards opposite player, roots/home/deaths follow normal flow
+FIELD PASS 5 Poison fog rolls independently for all cards; antidote is later; 15% boundary; ultimate and barrier immunity
+FIELD PASS 6 Exchange preserves HP/status/unique identities; expiry restores surviving cards; owners do not change
+FIELD PASS 7 Exchange is prevented by either side barrier; later barrier restores pair
+FIELD PASS 8 Borrowed cards return to original owner on death/home/backflow; no expired resurrection from hand
+FIELD PASS 9 Expiry capacity shrinks with no points; final state remains filtered and rematches reset field
+FIELD EFFECTS: 9 groups passed
+FIELD PASS 1 Six states; 3% activation boundary, no replacement while active, 15% end boundary
+FIELD PASS 2 Sun +1 before matching multipliers; reverse swaps final values after water, drowsiness and modifiers
+FIELD PASS 3 Fog suppresses all attribute skills and auras, leaves matching counts and unique skills intact
+FIELD PASS 4 Thunder picks among both fields before other skills, awards opposite player, roots/home/deaths follow normal flow
+FIELD PASS 5 Poison fog rolls independently for all cards; antidote is later; 15% boundary; ultimate and barrier immunity
+FIELD PASS 6 Exchange preserves HP/status/unique identities; expiry restores surviving cards; owners do not change
+FIELD PASS 7 Exchange is prevented by either side barrier; later barrier restores pair
+FIELD PASS 8 Borrowed cards return to original owner on death/home/backflow; no expired resurrection from hand
+FIELD PASS 9 Expiry capacity shrinks with no points; final state remains filtered and rematches reset field
+FIELD PASS 10 Field damage victory stops later skills and draw; disabled legacy rounds preserve previous RNG order
+FIELD EFFECTS: 10 groups passed

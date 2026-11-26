@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管理者 - 画像デッキ</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tier.css"><link rel="stylesheet" href="duel.css"><link rel="stylesheet" href="theme.css"></head>
+<body class="admin-layout"><main class="wrap">
+<header><div><p class="eyebrow">DECK MANAGEMENT</p><h1>デッキ管理</h1><p class="sub">画像の名前とグループ・属性・ジャンルを管理します。ファイル名はゲーム画面に表示しません。</p></div><span class="pill admin-pill">管理者</span></header>
+<section class="panel">
+ <div class="section-head"><h2>画像を追加</h2><span id="deck-count" class="muted">読み込み中…</span></div>
+ <p class="muted">画像ファイルを選択すると共通デッキに追加されます。複数選択もできます。</p>
+ <div class="actions"><label class="upload" for="files">＋ 画像を選択</label><input id="files" type="file" accept="image/*" multiple><button id="refresh" class="secondary">一覧を更新</button></div>
+ <p id="message" class="muted" role="status"></p>
+ <button id="undo-delete" class="secondary" hidden>直前の削除を元に戻す</button>
+</section>
+<section class="panel">
+ <details class="admin-collapsible admin-panel-collapse">
+  <summary>デッキの作成・管理を表示</summary>
+  <div class="admin-panel-content">
+   <h2>デッキの作成・管理</h2>
+   <p class="muted">お絵描きデュエルで各プレイヤーが選ぶデッキを作成します。カードへの割り当ては、下のカード一覧から設定してください。</p>
+   <form id="deck-create-form" class="taxonomy-row"><input id="new-deck-name" maxlength="40" required placeholder="新しいデッキ名" aria-label="新しいデッキ名"><button type="submit" class="secondary">デッキを追加</button></form>
+   <div id="deck-management"></div>
+  </div>
+ </details>
+</section>
+<section class="panel">
+ <details class="admin-collapsible admin-panel-collapse">
+  <summary>分類・属性・ジャンル・種族の管理を表示</summary>
+  <div class="admin-panel-content">
+   <h2>カードの分類</h2><p class="muted">グループは点数と順番が固定です。属性・ジャンル・種族は自由に追加・削除できます。種族は最大5種類まで設定でき、管理者が指定した順番で表示されます。カードへの割り当ては下の一覧から保存してください。</p>
+   <div id="taxonomy-settings"></div>
+  </div>
+ </details>
+</section>
+<section class="panel"><div class="section-head"><h2>登録済み画像</h2><span class="muted">削除すると全員のデッキから外れます</span></div>
+<div id="race-filter" class="race-filter" aria-label="種族フィルター"></div><div id="deck-tools"></div><div id="deck" class="deck-grid"></div><div id="deck-empty" class="empty" hidden>まだ画像が登録されていません。</div></section>
+<footer><a href="./">一般利用者ページを開く</a></footer>
+</main><script src="config.js"></script><script src="card-ui.js"></script><script src="deck-tools.js"></script><script src="deck-view.js"></script><script src="duel-admin.js"></script><script src="admin.js"></script><script src="tier.js"></script></body></html>

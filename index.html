@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お絵描きの山</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tier.css"><link rel="stylesheet" href="duel.css"><link rel="stylesheet" href="theme.css"></head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">SHARED IMAGE GAME</p>
+        <h1>お絵描きの山</h1>
+        <p class="sub">みんなで遊ぶ、共有画像カードゲーム</p>
+      </div>
+      <span class="pill">オンライン</span>
+    </header>
+
+    <section id="entry" class="panel">
+      <h2>部屋に入る</h2>
+      <label>プレイヤー名<input id="display-name" maxlength="30" placeholder="名前を入力"></label>
+      <div class="actions">
+        <button id="create-room" class="primary">部屋を作成</button>
+      </div>
+      <div class="join-row">
+        <label>6桁の部屋コード<input id="join-code" inputmode="numeric" maxlength="6" placeholder="123456"></label>
+        <button id="join-room" class="secondary">部屋に参加</button>
+      </div>
+    </section>
+
+    <section id="room" class="panel" hidden>
+      <div class="help-actions"><button class="secondary" data-help="rules">ルール説明表示</button><button class="secondary" data-help="scores">倍率表表示</button></div>
+      <div class="section-head">
+        <div><h2>ルーム</h2><p id="room-code-label" class="room-code"></p></div>
+        <button id="leave-room" class="danger">退出する</button>
+      </div>
+      <div class="rename-row">
+        <label>自分の名前<input id="rename-name" maxlength="30"></label>
+        <button id="rename-player" class="secondary">名前を変更</button>
+      </div>
+      <h3>参加プレイヤー</h3>
+      <ul id="players" class="player-list"></ul>
+      <div id="host-controls" class="host-controls" hidden>
+        <label>ゲームモード<select id="mode">
+            <option value="solo_poker">お絵描きハンドポーカー（ソロ）</option>
+            <option value="hand_poker">お絵描きハンドポーカー（マルチ）</option>
+            <option value="table_poker">お絵描きテーブルポーカー</option>
+            <option value="codenames">お絵描きコードネーム</option>
+            <option value="drawing_duel">お絵描きデュエル（1対1）</option>
+            <option value="drawing_duel_cpu">お絵描きデュエル（CPU対戦）</option>
+          </select></label>
+        <label id="duel-limit-wrap" hidden>バトルゾーン基本上限<select id="duel-base-limit"><option value="3">3枚</option><option value="4" selected>4枚</option><option value="5">5枚</option><option value="6">6枚</option><option value="7">7枚</option></select></label>
+        <button id="start-game" class="primary">ゲーム開始</button>
+        <p id="minimum-note" class="muted"></p>
+      </div>
+      <section id="duel-deck-selector" class="duel-deck-selector">
+        <h3>お絵描きデュエル用デッキ</h3>
+        <p class="muted">各プレイヤーが自分で選択します。デュエル以外のゲームには影響しません。未選択なら全カードから従来どおり抽選します。</p>
+        <label>自分のデッキ<select id="duel-deck-choice"><option value="">未選択（全カード）</option></select></label>
+        <p id="duel-deck-status" class="muted" role="status"></p>
+      </section>
+      <p id="room-message" class="muted" role="status"></p>
+    </section>
+
+    <section id="game" class="panel" hidden>
+      <div class="help-actions"><button class="secondary" data-help="rules">ルール説明表示</button><button class="secondary" data-help="scores">倍率表表示</button></div>
+      <button id="solo-reset" class="danger" hidden>リセット</button>
+      <div class="section-head">
+        <h2 id="game-title">ゲーム</h2>
+        <span id="game-phase" class="pill"></span>
+      </div>
+      <div id="my-role" class="muted"></div>
+      <p id="codenames-hint" class="hint-banner" role="status" hidden></p>
+      <section id="team-roster" class="team-roster" hidden aria-label="チーム編成"></section>
+      <h3 id="private-title">自分の手札</h3>
+      <div id="my-hand" class="draw-grid"></div>
+      <div id="community-section" hidden>
+        <h3>コミュニティカード</h3>
+        <div id="community" class="draw-grid"></div>
+      </div>
+      <div id="board-section" hidden>
+        <h3>コードネームの盤面</h3>
+        <div id="board" class="board-grid"></div>
+        <section class="acquired-section" aria-label="取得済みカード">
+          <h3>取得済みカード</h3>
+          <p id="acquired-empty" class="muted">まだカードは取得されていません。</p>
+          <ul id="acquired-cards" class="acquired-list"></ul>
+        </section>
+      </div>
+      <div id="map-note" class="muted"></div>
+      <div id="map" class="map-grid" hidden></div>
+
+      <section id="poker-controls" class="game-controls" hidden>
+        <p id="selection-note" class="muted">カードを選択してください。</p>
+        <div id="exchange-actions" class="actions" hidden>
+          <button id="exchange-card" class="primary">選択した1枚を交換</button>
+          <button id="keep-cards" class="secondary">交換せず確定</button>
+        </div>
+        <div id="role-actions" hidden>
+          <label>役名<input id="role-name" maxlength="40" placeholder="役の名前"></label>
+          <button id="submit-role" class="primary">役を提出</button>
+        </div>
+      </section>
+
+      <section id="reveal-section" class="game-controls" hidden>
+        <h3>全員の役</h3>
+        <p id="reveal-wait" class="muted" hidden></p>
+        <button id="reveal-roles" class="primary" hidden>全員の役を公開する</button>
+        <div id="role-reveals"></div>
+        <div id="winner-controls" hidden>
+          <label>勝者を選択<select id="winner-player"></select></label>
+          <button id="choose-winner" class="primary">このプレイヤーを勝者にする</button>
+        </div>
+        <p id="reveal-note" class="muted"></p>
+      </section>
+
+      <section id="codenames-controls" class="game-controls" hidden>
+        <div id="clue-controls" hidden>
+          <label>ヒント<input id="clue-text" maxlength="80" placeholder="ヒントを入力"></label>
+          <label>数字<select id="clue-number"></select></label>
+          <button id="send-clue" class="primary">ヒントを送信</button>
+        </div>
+        <div id="guess-controls" hidden>
+          <p id="turn-note" class="muted"></p>
+          <button id="pass-turn" class="secondary">パスして相手チームへ</button>
+        </div>
+      </section>
+
+      <p id="game-message" class="muted" role="status"></p>
+      <section id="round-end-panel" class="round-end-panel" hidden>
+        <h3>ラウンド終了</h3>
+        <p id="round-result" class="muted"></p>
+        <div id="round-host-controls" class="actions" hidden>
+          <button id="continue-round" class="primary">続けてプレイ</button>
+          <button id="reset-game" class="secondary">リセット</button>
+        </div>
+        <p id="round-end-note" class="muted"></p>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>共有デッキ</h2><span id="deck-count" class="muted">読み込み中...</span></div>
+      <div id="deck-tools"></div>
+      <div id="shared-decks" class="shared-deck-list" aria-label="登録デッキ"></div>
+      <div id="deck" class="deck-grid"></div>
+      <div id="deck-empty" class="empty" hidden>まだ画像が登録されていません。</div>
+    </section>
+    <footer>画像の追加・削除は管理用ページから行います。</footer>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title" class="help-dialog">
+    <div class="section-head"><h2 id="help-title"></h2><button id="help-close" class="secondary">閉じる</button></div>
+    <button id="help-back" class="secondary" hidden>ルール選択へ戻る</button>
+    <div id="help-body" class="help-body"></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="confirm-dialog">
+    <h2 id="confirm-title"></h2><p id="confirm-description"></p><div id="confirm-card"></div>
+    <div class="actions"><button id="confirm-cancel" class="secondary">キャンセル</button><button id="confirm-ok" class="primary">決定</button></div>
+  </dialog>
+  <script src="config.js"></script>
+  <script src="card-ui.js"></script>
+  <script src="deck-tools.js"></script>
+  <script src="deck-view.js"></script>
+  <script src="help.js"></script>
+  <script src="duel-ui.js"></script><script src="app.js"></script>
+<script src="tier.js"></script></body>
+</html>

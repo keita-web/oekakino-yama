@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-16",
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6afa3b792cba16d308e01079",
+  "feature": "Shared tier chart",
+  "frontend_files": 11,
+  "migration": "202611160002_shared_tier_order.sql",
+  "new_edge_function": "tier-api",
+  "authentication": "Existing ADMIN_TOKEN; service role only for save_tier_group",
+  "validation": {
+    "npm_test": "61 game checks plus existing API/DOM tests and new tier SQL/API/DOM tests passed",
+    "live_public": "9 groups,116 classified cards,13-card groups verified as 10+3; width93px for all cells at desktop viewport",
+    "live_admin": "selection, move next, jump to position11, local undo; no actual key used",
+    "live_db": "save/public read/conflict checks passed with rollback",
+    "cards_stored": 126,
+    "cards_active": 119,
+    "saved_order_rows_changed_by_qa": 0
+  },
+  "verification_limit": "Authenticated production save through UI was not performed using the user admin token. Auth path mocked in tests; production DB save/read validated transactionally."
+}

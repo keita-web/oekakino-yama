@@ -1,0 +1,12 @@
+{
+  "name": "oekakino-yama",
+  "private": true,
+  "version": "2026.11.25-work",
+  "scripts": {
+    "test": "node tests/engine.test.mjs && node tests/duel.test.mjs && node tests/duel-new-abilities.test.mjs && node tests/duel-flow.test.mjs && node tests/duel-draw.test.mjs && node tests/duel-decks.test.mjs && node tests/duel-next-update.test.mjs && node tests/duel-balance.test.mjs && node tests/duel-cpu.test.mjs && node tests/duel-ultimate-discard.test.mjs && node tests/duel-fields.test.mjs && node tests/deck-sort.test.mjs && node tests/deck-tools.test.mjs && node tests/duel-api.test.mjs && node tests/duel-ui.test.mjs && node tests/admin-delete.test.mjs && node tests/admin-names.test.mjs && node tests/admin-deck-quantity.test.mjs && node tests/admin-upload-cors.test.mjs && node tests/deck-ui.test.mjs && node tests/tier.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "happy-dom": "21.0.4"
+  }
+}

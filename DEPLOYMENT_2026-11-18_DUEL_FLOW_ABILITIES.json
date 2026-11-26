@@ -1,0 +1,11 @@
+{
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6afc6c88c8f930272a3547ca",
+  "supabase_project": "lfhqvxizsmxhwzivtgvu",
+  "sql_applied": [
+    "202611170003_duel_flow_and_surrender.sql",
+    "202611170004_duel_five_abilities.sql"
+  ],
+  "edge_function": "duel-api",
+  "verification": "See DUEL_FLOW_ABILITIES_2026-11-18.md"
+}

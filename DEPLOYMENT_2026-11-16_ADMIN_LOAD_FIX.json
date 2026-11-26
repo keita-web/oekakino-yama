@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-16",
+  "scope": "admin-images Edge Function only",
+  "root_cause": [
+    "Duplicate const cors caused startup SyntaxError and OPTIONS 503",
+    "Deployed implementation omitted PATCH while active frontend sends PATCH"
+  ],
+  "changes": [
+    "one CORS declaration; PATCH allowed",
+    "canonical PATCH display_name/group_id/attribute_id/genre_id and restore restored",
+    "existing PUT retained",
+    "recoverable card deletion preserved"
+  ],
+  "tests": {
+    "admin_names": "passed",
+    "admin_delete": "passed",
+    "admin_upload_cors": "passed",
+    "production_options": "200 ok",
+    "production_patch_without_admin_token": "403 expected",
+    "downloaded_deployed_source": "exact match after trailing whitespace normalization"
+  },
+  "limitation": "Production authenticated upload/save not executed with actual admin token; Storage and DB were mocked in API tests."
+}

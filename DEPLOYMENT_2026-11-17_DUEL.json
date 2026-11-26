@@ -1,0 +1,36 @@
+{
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "netlify_deploy_id": "6afc330984e0f01a046c9557",
+  "supabase_project": "lfhqvxizsmxhwzivtgvu",
+  "function": "duel-api",
+  "migration": "202611170001_drawing_duel.sql",
+  "frontend_files": 14,
+  "server_files": [
+    "index.ts",
+    "engine.mjs"
+  ],
+  "source_match": "deployed frontend14 + duel API2 compared with local source",
+  "live_validation": [
+    "two independent browser origins, real online battle to field-empty win",
+    "rematch, forfeit, host transfer, wins retention, lobby",
+    "existing solo submission/reveal scores4",
+    "admin fields125 cards"
+  ],
+  "automated_validation": "npm test: existing61 and API/DOM/tier/upload tests; duel24 scenarios + API/PostgreSQL + UI",
+  "preservation": {
+    "cards_unchanged": true,
+    "groups_unchanged": true,
+    "attributes_unchanged": true,
+    "genres_unchanged": true,
+    "active_cards": 125,
+    "private_state_protected": true,
+    "server_rpc_protected": true,
+    "qa_room_closed": true,
+    "tier_orders_unchanged": true
+  },
+  "limits": [
+    "all30 abilities individually in production not exercised",
+    "authenticated production admin save not exercised",
+    "physical mobile, extended real disconnect and load testing not exercised"
+  ]
+}

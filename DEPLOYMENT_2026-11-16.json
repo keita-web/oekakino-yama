@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-16",
+  "site": "https://leafy-sprite-969450.netlify.app/",
+  "scope": "database only; public frontend and Edge Functions unchanged",
+  "root_cause": "Live start_game and related functions used solo_hand_poker while frontend/API used solo_poker; game_sessions mode constraint also excluded solo_poker",
+  "migration": "202611160001_restore_game_contract.sql",
+  "tests": {
+    "engine": 61,
+    "api_dom": "passed",
+    "production_sql": "all_four_modes_passed, rollback",
+    "live_solo": "start, submit, reveal score8, continue, reset and leave passed"
+  },
+  "cards": {
+    "stored": 126,
+    "visible": 119
+  },
+  "frontend_archive_note": "Bundled frontend is the previous saved baseline, not a copy of the current redesigned live site"
+}

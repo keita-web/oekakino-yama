@@ -1,0 +1,10 @@
+[functions.admin-images]
+verify_jwt = false
+
+[functions.game-api]
+verify_jwt = false
+[functions.tier-api]
+verify_jwt = false
+
+[functions.duel-api]
+verify_jwt = false
